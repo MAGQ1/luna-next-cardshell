@@ -19,11 +19,11 @@ import QtQuick 2.0
 
 /*!
  * Invokes Circle Search from a long press on the gesture area, the way a
- * long press on the navigation handle invokes Circle to Search on Android.
+ * long press on the navigation handle invokes Circle to Search on Android, or
+ * from a hardware key (invoke()), for devices whose gesture area is not shown.
  *
  * Kept as a connector (like ScreenshotChord) so the invocation sits in one
- * place and can grow a hardware-key fallback for devices whose gesture area is
- * not shown, without touching CardsArea.
+ * place.
  */
 Item {
     id: circleSearchConnector
@@ -41,12 +41,17 @@ Item {
 
     signal triggered()
 
+    //! Invoke it, if it is turned on.
+    function invoke() {
+        if (circleSearchConnector.enabled && circleSearchConnector.displayOn)
+            circleSearchConnector.triggered();
+    }
+
     Connections {
         target: circleSearchConnector.gestureArea
         ignoreUnknownSignals: true
         function onPressAndHoldGesture(x, y) {
-            if (circleSearchConnector.enabled && circleSearchConnector.displayOn)
-                circleSearchConnector.triggered();
+            circleSearchConnector.invoke();
         }
     }
 }

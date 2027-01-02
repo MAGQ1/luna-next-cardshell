@@ -163,6 +163,18 @@ WindowManager {
         windowManager.switchToCardView();
     }
 
+    //! Circle Search, for a hardware key: over what is on the screen, or away
+    //! again. Only where the shell's gestures work, as goHome, and only if it
+    //! is turned on, as for the long press on the gesture area.
+    function toggleCircleSearch() {
+        if (circleSearchOverlay.phase !== "idle") {
+            circleSearchOverlay.close();
+            return;
+        }
+        if (gesturesEnabled)
+            circleSearchConnector.invoke();
+    }
+
     //! Back, from a swipe left on the gesture area or the Escape key. With the
     //! system menu open it closes that and nothing else, as on LunaSysMgr
     //! (Key_CoreNavi_Back in SystemUiController::handleKeyEvent). With the
@@ -392,7 +404,8 @@ WindowManager {
         }
     }
 
-    // Long press on the gesture area invokes Circle Search: freeze the screen,
+    // Long press on the gesture area, or a hardware key (toggleCircleSearch),
+    // invokes Circle Search: freeze the screen,
     // circle a region, OCR it and act on the text.
     CircleSearchConnector {
         id: circleSearchConnector
@@ -400,6 +413,8 @@ WindowManager {
         // Opt-in: off until Tweaks > enableCircleSearch is turned on. `=== true`
         // (not `!== false`) so the long press stays a no-op until Tweaks answers.
         enabled: AppTweaks.circleSearchTweakValue === true
+        // A key in a pocket, unlike the gesture area, works with the screen off
+        displayOn: lockScreen.displayLit
         onTriggered: circleSearchOverlay.open()
     }
 

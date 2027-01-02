@@ -87,6 +87,9 @@ Item {
     //! Go to the card view, with the launcher closed.
     signal homeRequested()
 
+    //! Open Circle Search over what is on the screen, or close it.
+    signal circleSearchRequested()
+
     //! A media key went to mediacontroller as keyEvent.
     signal mediaKeySent(string keyEvent)
 
@@ -113,7 +116,7 @@ Item {
     //! "app.launch:<appId>" launches any application and is checked by isKnownAction().
     readonly property var knownActions: [
         "call.answer", "call.hangup", "shell.launcher", "shell.home", "shell.back",
-        "audio.mute", "display.sleep", "media.headset", "media.play",
+        "shell.circlesearch", "audio.mute", "display.sleep", "media.headset", "media.play",
         "media.pause", "media.stop", "media.next", "media.previous",
         "app.camera", "torch.toggle", "none"
     ]
@@ -565,6 +568,10 @@ Item {
 
         case "shell.home":
             hardwareKeys.homeRequested();
+            break;
+
+        case "shell.circlesearch":
+            hardwareKeys.circleSearchRequested();
             break;
 
         case "audio.mute":

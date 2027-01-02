@@ -293,6 +293,7 @@ Rectangle {
 
         onLauncherToggleRequested: cardsArea.toggleLauncher()
         onHomeRequested: cardsArea.goHome()
+        onCircleSearchRequested: cardsArea.toggleCircleSearch()
         onAppLaunchRequested: (appId) => cardsArea.expectLaunch(appId)
     }
 

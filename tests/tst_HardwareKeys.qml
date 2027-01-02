@@ -348,6 +348,29 @@ TestCase {
         compare(launcherSpy.count, 0);
     }
 
+    SignalSpy {
+        id: circleSearchSpy
+        signalName: "circleSearchRequested"
+    }
+
+    function test_circleSearchIsAskedForOnPressOrHold() {
+        const keys = buttonKeys({ Key_Launch2: { press: "shell.circlesearch" } });
+        circleSearchSpy.target = keys;
+        circleSearchSpy.clear();
+        compare(press(keys, Qt.Key_Launch2), keys.resultAccepted);
+        compare(release(keys, Qt.Key_Launch2), keys.resultAccepted);
+        compare(circleSearchSpy.count, 1);
+
+        const held = buttonKeys({ Key_Launch2: { press: "none", hold: "shell.circlesearch" } });
+        circleSearchSpy.target = held;
+        circleSearchSpy.clear();
+        compare(held._onKey(Qt.Key_Launch2, true, false, 0), held.resultAccepted);
+        compare(circleSearchSpy.count, 0);
+        tryCompare(circleSearchSpy, "count", 1, 2000);
+        release(held, Qt.Key_Launch2);
+        compare(circleSearchSpy.count, 1);
+    }
+
     function test_unreadableChoicesChangeNothing() {
         const keys = buttonKeys();
         keys.userActions = "{not json";
